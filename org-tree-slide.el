@@ -1,4 +1,4 @@
-;;; org-tree-slide.el --- A presentation tool for org-mode
+;;; org-tree-slide.el --- A presentation tool for org-mode  -*- lexical-binding: t; -*-
 ;;
 ;; Copyright (C) 2011-2023 Takaaki ISHIKAWA
 ;;
@@ -211,28 +211,25 @@ If you want to show anything, just specify nil."
     map)
   "The keymap for `org-tree-slide'.")
 
-(defcustom org-tree-slide-heading-level-1
-  '(outline-1 :height 1.5 bold)
-  "Level 1."
-  :type 'list
+;; Canonical heading-level faces
+(defface org-tree-slide-heading-level-1
+  '((t (:inherit outline-1 :height 1.5 :weight bold)))
+  "Face for level 1 headings in org-tree-slide."
   :group 'org-tree-slide)
 
-(defcustom org-tree-slide-heading-level-2
-  '(outline-2 :height 1.4 bold)
-  "Level 2."
-  :type 'list
+(defface org-tree-slide-heading-level-2
+  '((t (:inherit outline-2 :height 1.4 :weight bold)))
+  "Face for level 2 headings in org-tree-slide."
   :group 'org-tree-slide)
 
-(defcustom org-tree-slide-heading-level-3
-  '(outline-3 :height 1.3 bold)
-  "Level 3."
-  :type 'list
+(defface org-tree-slide-heading-level-3
+  '((t (:inherit outline-3 :height 1.3 :weight bold)))
+  "Face for level 3 headings in org-tree-slide."
   :group 'org-tree-slide)
 
-(defcustom org-tree-slide-heading-level-4
-  '(outline-4 :height 1.2 bold)
-  "Level 4."
-  :type 'list
+(defface org-tree-slide-heading-level-4
+  '((t (:inherit outline-4 :height 1.2 :weight bold)))
+  "Face for level 4 headings in org-tree-slide."
   :group 'org-tree-slide)
 
 (defvar-local org-tree-slide-heading-level-1-cookie nil)
@@ -240,6 +237,7 @@ If you want to show anything, just specify nil."
 (defvar-local org-tree-slide-heading-level-3-cookie nil)
 (defvar-local org-tree-slide-heading-level-4-cookie nil)
 
+(defvar org-tree-slide--skip-comments-mode nil)
 (defvar org-tree-slide-mode nil)
 (defvar org-tree-slide-play-hook nil
   "A hook run when `org-tree-slide--play' is evaluated to start the slideshow.")
@@ -572,7 +570,6 @@ This is displayed by default if `org-tree-slide-modeline-display' is nil.")
   "Flag to check the status of overlay for a slide header.")
 
 (defvar org-tree-slide--header-face-autoconfig nil)
-(defvar org-tree-slide--skip-comments-mode nil)
 (defun org-tree-slide--setup ()
   "Setup."
   (when (org-tree-slide--active-p)
@@ -901,13 +898,13 @@ Otherwise, return the point.  This doesn't check whether skipping or not."
      (status
       (setq
        org-tree-slide-heading-level-1-cookie
-       (face-remap-add-relative 'org-level-1 org-tree-slide-heading-level-1)
+       (face-remap-add-relative 'org-level-1 'org-tree-slide-heading-level-1)
        org-tree-slide-heading-level-2-cookie
-       (face-remap-add-relative 'org-level-2 org-tree-slide-heading-level-2)
+       (face-remap-add-relative 'org-level-2 'org-tree-slide-heading-level-2)
        org-tree-slide-heading-level-3-cookie
-       (face-remap-add-relative 'org-level-3 org-tree-slide-heading-level-3)
+       (face-remap-add-relative 'org-level-3 'org-tree-slide-heading-level-3)
        org-tree-slide-heading-level-4-cookie
-       (face-remap-add-relative 'org-level-4 org-tree-slide-heading-level-4)))
+       (face-remap-add-relative 'org-level-4 'org-tree-slide-heading-level-4)))
      (t
       (face-remap-remove-relative org-tree-slide-heading-level-1-cookie)
       (face-remap-remove-relative org-tree-slide-heading-level-2-cookie)
