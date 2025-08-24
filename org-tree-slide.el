@@ -76,6 +76,7 @@
 ;;; Code:
 
 (require 'org)
+;; (require 'org-tree-style-compt)  ;; If you need to use on older emacsen
 (require 'org-timer)
 (require 'face-remap)
 
