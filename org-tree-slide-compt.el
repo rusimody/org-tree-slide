@@ -1,4 +1,4 @@
-;; These functions shall be loaded for Emacs 25.1 or earlier.
+;; These functions shall be loaded for Emacs 25.1 or earlier.   -*- lexical-binding: t; -*-
 ;; outline-show-children <- show-children
 ;; outline-show-subtree <- show-subtree
 ;; outline-hide-subtree <- hide-subtree
@@ -48,3 +48,23 @@ If non-nil, EVENT should be a mouse event."
     (when (mouse-event-p event)
       (mouse-set-point event))
     (outline-flag-subtree t)))
+
+
+;;; Rusi Additions
+;;; --- compat for Emacs / Org versions ---
+
+;; --- Emacs: pos-bol ---
+(unless (fboundp 'pos-bol)
+  (if (fboundp 'line-beginning-position)
+      (defalias 'pos-bol #'line-beginning-position)
+    (defalias 'pos-bol #'point-at-bol)))  ;; very old Emacs
+
+;; --- Org: org-fold-show-siblings ---
+(unless (fboundp 'org-fold-show-siblings)
+  (defalias 'org-fold-show-siblings #'org-show-siblings))
+
+;; --- Org: org-fold-show-entry ---
+(unless (fboundp 'org-fold-show-entry)
+  (defalias 'org-fold-show-entry #'org-show-entry))
+
+(provide 'org-tree-slide-compt)
